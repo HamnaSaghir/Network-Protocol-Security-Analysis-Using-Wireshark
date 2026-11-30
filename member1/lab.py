@@ -9,11 +9,9 @@ PORT = "8080"
 
 def capture(interface):
     try:
-        subprocess.run(["sudo", "tshark", "-i", interface, "-f", "tcp port " + PORT, "-w", PCAP])
+        subprocess.run(["tshark", "-i", interface, "-f", "tcp port " + PORT, "-w", PCAP])
     except KeyboardInterrupt:
         pass
-    subprocess.run(["sudo", "chmod", "644", PCAP])
-
 
 def traffic(server):
     url = "http://" + server + ":" + PORT + "/"
@@ -29,7 +27,7 @@ def analyse():
     subprocess.run(["tshark", "-r", PCAP, "-Y", 'http.request.method == "POST"',
                     "-T", "fields", "-e", "urlencoded-form.key", "-e", "urlencoded-form.value"])
     print("Full TCP stream:")
-    subprocess.run(["tshark", "-r", PCAP, "-q", "-z", "follow,tcp,ascii,0"])
+    subprocess.run(["tshark", "-r", PCAP, "-q", "-z", "follow,tcp,ascii,1"])
 
 
 command = sys.argv[1]
