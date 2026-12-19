@@ -1,4 +1,4 @@
-"""
+﻿"""
 Member 2 lab script: encrypted protocol analysis (HTTPS/TLS and SSH).
 
 Usage:
@@ -78,7 +78,7 @@ def analyse_tls():
     print("== Certificate (tls.handshake.type == 11): visible only in TLS 1.2 ==")
     tshark(TLS_PCAP, "tls.handshake.type == 11")
     print("== Application data (tls.record.content_type == 23): unreadable payload ==")
-    tshark(TLS_PCAP, "tls.record.content_type == 23", ["tls.app_data"])
+    tshark(TLS_PCAP, "tls.record.content_type == 23 or tls.record.opaque_type == 23", ["tls.app_data"])
     print("== Is the password visible anywhere? (should print nothing) ==")
     tshark(TLS_PCAP, 'frame contains "Test@123"')
 
@@ -107,3 +107,4 @@ elif command == "ssh":
     ssh_traffic(sys.argv[2], sys.argv[3], sys.argv[4])
 elif command == "analyse":
     analyse_tls() if sys.argv[2] == "tls" else analyse_ssh()
+
